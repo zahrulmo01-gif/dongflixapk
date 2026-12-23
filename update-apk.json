@@ -1,9 +1,9 @@
 [
 {
  "version": "2.2.0",
- "update": "perbaiki bug. tampilan beranda dirubah total. beberapa pengoptimalan",
+ "update": "perbaiki bug, pengoptimalan, penambahan halaman rekap tahunan, perubahakan stiker picker dibikin lebih bagus, sekarang kamu bisa upload stiker sendiri, penambahan pesan - kamu bisa mengirim pesan sesama user",
  "closedl": "true",
  "direct_update": "false",
- "linkup": "https://github.com/zahrulmo01-gif/dongflixapk/releases/download/v2.2.0/dongflix-v2.2.0.apk"
+ "linkup": "https://github.com/zahrulmo01-gif/dongflixapk/releases/download/v2.2.1/dongflix-v2.2.1.apk"
 }
 ]
