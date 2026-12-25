@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update domain below if you attach a custom domain in Cloudflare Pages
+Sitemap: https://dongflixapk.pages.dev/sitemap.xml

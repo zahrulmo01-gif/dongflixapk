@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://dongflixapk.pages.dev/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://dongflixapk.pages.dev/assets/screenshots/home.jpg</image:loc>
+      <image:title>Beranda Dongflix APK</image:title>
+      <image:caption>Tampilan beranda baru Dongflix dengan carousel, Chat Global, Top EXP, dan Rekap Donghua 2026</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://dongflixapk.pages.dev/assets/screenshots/catalog.jpg</image:loc>
+      <image:title>Katalog Donghua Dongflix</image:title>
+      <image:caption>Daftar donghua Populer Hari Ini dan Baru Diupdate di Dongflix APK</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://dongflixapk.pages.dev/assets/screenshots/player.jpg</image:loc>
+      <image:title>Pemutar Video Dongflix</image:title>
+      <image:caption>Tampilan menonton donghua lengkap dengan pilihan server, daftar episode, dan komentar</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://dongflixapk.pages.dev/assets/screenshots/live-chat.jpg</image:loc>
+      <image:title>Live Chat Komunitas Dongflix</image:title>
+      <image:caption>Fitur Live Chat antar pengguna dengan balasan pesan, foto, dan stiker kustom</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://dongflixapk.pages.dev/assets/screenshots/leaderboard.jpg</image:loc>
+      <image:title>Leaderboard EXP Dongflix</image:title>
+      <image:caption>Peringkat Top 3 EXP harian dan All Time di aplikasi Dongflix</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://dongflixapk.pages.dev/assets/screenshots/profile.jpg</image:loc>
+      <image:title>Profil dan Cek-in Harian Dongflix</image:title>
+      <image:caption>Statistik waktu tonton, level EXP, dan klaim cek-in harian di profil Dongflix</image:caption>
+    </image:image>
+  </url>
+</urlset>

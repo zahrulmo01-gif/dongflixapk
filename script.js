@@ -180,7 +180,38 @@
       "footer.webLink": "Versi Web",
       "footer.gallery": "Tampilan Aplikasi",
       "footer.badge": "Desain Material You Expressive",
-      "footer.dlLink": "Unduhan Resmi"
+      "footer.dlLink": "Unduhan Resmi",
+      "hl.version": "Rilis terbaru",
+      "hl.size": "Ringan & cepat",
+      "hl.os": "Kompatibel luas",
+      "hl.freeTitle": "Gratis",
+      "hl.free": "Bebas unduh APK",
+      "why.heading": "Kenapa pilih Dongflix?",
+      "why.subtitle": "Dirancang khusus untuk penggemar donghua di Android agar menonton terasa cepat, nyaman, dan penuh fitur komunitas.",
+      "why.c1t": "Donghua Ongoing Sub Indo",
+      "why.c1d": "Ikuti episode terbaru yang tertata rapi di rak Populer Hari Ini dan Baru Diupdate lengkap dengan daftar episode cepat.",
+      "why.c2t": "Fliix Scroll Video",
+      "why.c2d": "Nikmati mode scroll video vertikal yang mulus untuk mengisi waktu santai langsung di dalam aplikasi Dongflix.",
+      "why.c3t": "Live Chat & Stiker Kustom",
+      "why.c3d": "Ngobrol sesama penonton lewat Live Chat, balas pesan, kirim foto, dan upload stiker buatanmu sendiri dari stiker picker.",
+      "why.c4t": "Leaderboard & Cek-in Harian",
+      "why.c4d": "Kumpulkan EXP dari aktivitas menonton dan cek-in harian, naikkan level profil, dan kejar posisi Top 3 Leaderboard.",
+      "why.c5t": "Rekap Donghua Tahunan",
+      "why.c5d": "Lihat kilas balik perjalanan menontonmu sepanjang tahun dalam satu halaman ringkas yang keren untuk dibagikan.",
+      "why.c6t": "Ringan & Update Rutin",
+      "why.c6d": "Ukuran file sekitar 16.1 MB dengan optimasi rutin agar tetap mulus dan hemat ruang di berbagai HP Android.",
+      "steps.heading": "Cara instal dalam 3 langkah",
+      "steps.subtitle": "Cuma butuh kurang dari satu menit untuk mulai menonton Dongflix di perangkat Android kamu.",
+      "steps.s1t": "Unduh APK terbaru",
+      "steps.s1d": "Tekan tombol Unduh APK di halaman ini untuk mendapatkan file dongflix-v2.2.2.apk berukuran sekitar 16.1 MB.",
+      "steps.s2t": "Izinkan sumber aplikasi",
+      "steps.s2d": "Buka file .apk yang selesai diunduh, lalu aktifkan izin “Instal dari sumber tidak dikenal” pada browser jika diminta.",
+      "steps.s3t": "Instal & mulai nonton",
+      "steps.s3d": "Tekan Instal, tunggu beberapa detik hingga selesai, lalu buka Dongflix dan nikmati donghua favoritmu.",
+      "comm.badge": "Komunitas Resmi",
+      "comm.heading": "Jangan ketinggalan update terbaru",
+      "comm.desc": "Gabung channel Telegram Dongflix untuk info rilis APK terbaru, pengumuman fitur, atau tonton langsung lewat versi web kapan saja.",
+      "comm.tg": "Gabung Telegram"
     },
     en: {
       skip: "Skip to content",
@@ -229,7 +260,38 @@
       "footer.webLink": "Web Version",
       "footer.gallery": "App Screenshots",
       "footer.badge": "Material You Expressive Design",
-      "footer.dlLink": "Official Download"
+      "footer.dlLink": "Official Download",
+      "hl.version": "Latest release",
+      "hl.size": "Fast & lightweight",
+      "hl.os": "Wide compatibility",
+      "hl.freeTitle": "Free",
+      "hl.free": "Free APK download",
+      "why.heading": "Why choose Dongflix?",
+      "why.subtitle": "Purpose-built for donghua fans on Android with fast playback, clean design, and lively community features.",
+      "why.c1t": "Ongoing Donghua Catalog",
+      "why.c1d": "Follow the latest episodes neatly organized in Trending Today and Newly Updated shelves with a quick episode picker.",
+      "why.c2t": "Fliix Video Scroll",
+      "why.c2d": "Enjoy a smooth vertical short-video feed built right inside Dongflix for quick entertainment between episodes.",
+      "why.c3t": "Live Chat & Custom Stickers",
+      "why.c3d": "Chat with fellow viewers, reply to messages, share images, and upload your own custom stickers from the sticker picker.",
+      "why.c4t": "Leaderboard & Daily Check-in",
+      "why.c4d": "Earn EXP by watching and checking in daily, level up your profile, and compete for the Top 3 Leaderboard spots.",
+      "why.c5t": "Annual Donghua Recap",
+      "why.c5d": "Look back at your watching highlights across the entire year on one crisp, shareable recap page.",
+      "why.c6t": "Lightweight & Updated",
+      "why.c6d": "A compact ~16.1 MB APK with regular bug fixes and performance tuning so it runs smoothly across Android devices.",
+      "steps.heading": "Install in 3 easy steps",
+      "steps.subtitle": "It takes less than a minute to start watching Dongflix on your Android phone.",
+      "steps.s1t": "Download the latest APK",
+      "steps.s1d": "Tap the Download APK button on this page to get dongflix-v2.2.2.apk (~16.1 MB).",
+      "steps.s2t": "Allow installation",
+      "steps.s2d": "Open the downloaded .apk file and enable “Install unknown apps” for your browser if prompted.",
+      "steps.s3t": "Install & start watching",
+      "steps.s3d": "Tap Install, wait a few seconds, then open Dongflix and enjoy your favorite donghua.",
+      "comm.badge": "Official Community",
+      "comm.heading": "Never miss a new release",
+      "comm.desc": "Join the Dongflix Telegram channel for new APK release alerts and announcements, or watch anytime via the web version.",
+      "comm.tg": "Join Telegram"
     }
   };
 
@@ -1141,6 +1203,30 @@
   }
 
   /* ------------------------------------------------------------------------
+     Scroll Reveal Animations
+     ------------------------------------------------------------------------ */
+  function initReveal() {
+    const items = $$(".reveal");
+    if (!items.length) return;
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      items.forEach((el) => el.classList.add("is-revealed"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+    );
+    items.forEach((el) => io.observe(el));
+  }
+
+  /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
   function init() {
@@ -1151,6 +1237,7 @@
     initGalleryAndLightbox();
     bindPressables();
     initMagnetic();
+    initReveal();
     hydrateFromRepo();
   }
 

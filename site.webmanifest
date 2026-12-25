@@ -1,0 +1,22 @@
+{
+  "name": "Dongflix APK — Streaming Donghua Sub Indo",
+  "short_name": "Dongflix",
+  "description": "Unduh Dongflix APK untuk Android. Streaming donghua ongoing sub Indo lengkap dengan Fliix, Live Chat komunitas, Leaderboard EXP, dan stiker kustom.",
+  "lang": "id",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121112",
+  "theme_color": "#121112",
+  "icons": [
+    {
+      "src": "assets/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logo.jpg",
+      "sizes": "256x256",
+      "type": "image/jpeg"
+    }
+  ]
+}
