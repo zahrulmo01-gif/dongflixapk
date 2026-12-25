@@ -6,7 +6,7 @@
   <title>Dongflix APK v2.2.2 — Unduh Aplikasi Streaming &amp; Fliix untuk Android</title>
   <meta name="description" content="Unduh Dongflix APK v2.2.2 untuk Android. Tampilan beranda baru, Fliix scroll video, pemutar modern, rekap tahunan, stiker kustom, dan pesan antar pengguna. Ringan &amp; gratis." />
   <meta name="theme-color" content="#121112" id="metaThemeColor" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1.5l3.08 2.65 4.02-.52 1.58 3.74 3.74 1.58-.52 4.02L30.5 16l-2.6 3.03.52 4.02-3.74 1.58-1.58 3.74-4.02-.52L16 30.5l-3.08-2.65-4.02.52-1.58-3.74-3.74-1.58.52-4.02L1.5 16l2.6-3.03-.52-4.02 3.74-1.58 1.58-3.74 4.02.52L16 1.5z' fill='%23c2c3ee'/%3E%3Cpath d='M13 11.2c0-.7.76-1.13 1.37-.78l7.35 4.3a.9.9 0 0 1 0 1.56l-7.35 4.3c-.61.35-1.37-.08-1.37-.78v-8.6z' fill='%232b2d50'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
   <meta property="og:title" content="Dongflix APK — Aplikasi Streaming Material You untuk Android" />
   <meta property="og:description" content="Beranda baru, Fliix scroll video, rekap tahunan, stiker kustom, dan pesan antar pengguna dalam satu APK ringan ~16 MB." />
   <meta property="og:type" content="website" />
@@ -23,10 +23,7 @@
     <div class="header-inner">
       <a href="#top" class="brand" id="brandLink" aria-label="Dongflix Beranda">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
-            <path d="M16 1.5l3.08 2.65 4.02-.52 1.58 3.74 3.74 1.58-.52 4.02L30.5 16l-2.6 3.03.52 4.02-3.74 1.58-1.58 3.74-4.02-.52L16 30.5l-3.08-2.65-4.02.52-1.58-3.74-3.74-1.58.52-4.02L1.5 16l2.6-3.03-.52-4.02 3.74-1.58 1.58-3.74 4.02.52L16 1.5z" fill="currentColor" />
-            <path d="M13 11.2c0-.7.76-1.13 1.37-.78l7.35 4.3a.9.9 0 0 1 0 1.56l-7.35 4.3c-.61.35-1.37-.08-1.37-.78v-8.6z" fill="var(--on-primary)" />
-          </svg>
+          <img src="assets/logo.jpg" alt="" width="30" height="30" class="brand-logo" />
         </span>
         <span class="brand-wordmark">Dongflix</span>
       </a>
@@ -136,12 +133,12 @@
         </p>
 
         <div class="hero-actions">
-          <a href="#bantuan" class="btn-lg tonal-fill magnetic pressable" id="heroHelpBtn">
+          <a href="https://dongflix.my.id" target="_blank" rel="noopener noreferrer" class="btn-lg tonal-fill magnetic pressable" id="heroWebBtn">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"></path>
             </svg>
-            <span data-i18n="hero.guide">Panduan &amp; FAQ</span>
+            <span data-i18n="hero.web">Lihat versi web</span>
           </a>
           <a href="https://github.com/zahrulmo01-gif/dongflixapk/releases/download/v2.2.2/dongflix-v2.2.2.apk" class="btn-lg primary-fill magnetic pressable js-apk-link" id="heroDownloadBtn">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -323,6 +320,22 @@
             </svg>
           </a>
 
+          <a href="https://dongflix.my.id" target="_blank" rel="noopener noreferrer" class="mirror-item is-mid magnetic pressable" id="mirrorWebBtn">
+            <div class="mirror-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3 12h18M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"></path>
+              </svg>
+            </div>
+            <div class="mirror-text">
+              <span class="mirror-title" data-i18n="download.webTitle">Lihat versi web</span>
+              <span class="mirror-sub" data-i18n="download.webSub">dongflix.my.id · Nonton langsung dari browser</span>
+            </div>
+            <svg class="mirror-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8"></path>
+            </svg>
+          </a>
+
           <a href="https://github.com/zahrulmo01-gif/dongflixapk/releases" target="_blank" rel="noopener noreferrer" class="mirror-item is-bottom magnetic pressable" id="mirrorReleasesBtn">
             <div class="mirror-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -360,10 +373,7 @@
         <div class="footer-brand">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
-                <path d="M16 1.5l3.08 2.65 4.02-.52 1.58 3.74 3.74 1.58-.52 4.02L30.5 16l-2.6 3.03.52 4.02-3.74 1.58-1.58 3.74-4.02-.52L16 30.5l-3.08-2.65-4.02.52-1.58-3.74-3.74-1.58.52-4.02L1.5 16l2.6-3.03-.52-4.02 3.74-1.58 1.58-3.74 4.02.52L16 1.5z" fill="currentColor" />
-                <path d="M13 11.2c0-.7.76-1.13 1.37-.78l7.35 4.3a.9.9 0 0 1 0 1.56l-7.35 4.3c-.61.35-1.37-.08-1.37-.78v-8.6z" fill="var(--on-primary)" />
-              </svg>
+              <img src="assets/logo.jpg" alt="" width="28" height="28" class="brand-logo" />
             </span>
             <span class="brand-wordmark">Dongflix</span>
           </div>
@@ -391,6 +401,7 @@
 
         <div class="footer-col">
           <h3 data-i18n="footer.links">Sumber</h3>
+          <a href="https://dongflix.my.id" target="_blank" rel="noopener noreferrer" data-i18n="footer.webLink">Versi Web</a>
           <a href="https://github.com/zahrulmo01-gif/dongflixapk" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
           <a href="https://github.com/zahrulmo01-gif/dongflixapk/releases" target="_blank" rel="noopener noreferrer">Releases</a>
           <a href="update-apk.json" target="_blank" rel="noopener noreferrer">update-apk.json</a>

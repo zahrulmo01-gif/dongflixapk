@@ -2194,3 +2194,36 @@ svg {
     right: calc(50% - 54px);
   }
 }
+
+/* ==========================================================================
+   Brand Logo Image & Middle Download Mirror Item
+   ========================================================================== */
+.brand-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  object-fit: cover;
+  display: block;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #000;
+}
+
+.brand:hover .brand-mark {
+  transform: scale(1.06);
+}
+
+.mirror-item.is-mid {
+  background: var(--surface-hi);
+  color: var(--text);
+  border: 1px solid var(--outline);
+  border-radius: 6px;
+}
+
+.mirror-item.is-mid:hover {
+  background: var(--chip-on);
+}
+
+.mirror-item.is-mid .mirror-icon {
+  background: var(--selected);
+  color: var(--primary);
+}
