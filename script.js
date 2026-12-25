@@ -157,7 +157,7 @@
       "faq.open": "Cari",
       "faq.empty": "Tidak ditemukan jawaban untuk pencarian tersebut. Coba kata kunci lain.",
       "updates.heading": "Riwayat<br />pembaruan",
-      "updates.all": "Semua versi di GitHub",
+      "updates.all": "Unduh versi terbaru",
       "updates.latest": "Versi terbaru",
       "updates.prev": "Versi sebelumnya",
       "updates.dlBtn": "Unduh versi ini",
@@ -165,9 +165,7 @@
       "download.directTitle": "Unduh langsung APK",
       "download.webTitle": "Lihat versi web",
       "download.webSub": "dongflix.my.id · Nonton langsung dari browser",
-      "download.githubTitle": "Repositori GitHub",
-      "download.githubSub": "Arsip semua versi & informasi rilis resmi",
-      "download.note": "Cek sumber aplikasi sebelum menginstal. File APK diambil langsung dari rilis resmi GitHub zahrulmo01-gif/dongflixapk.",
+      "download.note": "Cek sumber aplikasi sebelum menginstal. Pastikan mengunduh APK resmi hanya dari halaman Dongflix.",
       "footer.desc": "Aplikasi Android dengan pengalaman menonton yang cepat, ringan, dan modern bergaya Material You.",
       "footer.product": "Produk",
       "footer.helpCol": "Panduan",
@@ -175,8 +173,9 @@
       "footer.howUpdate": "Cara update",
       "footer.aboutFliix": "Tentang Fliix",
       "footer.stickers": "Stiker kustom",
-      "footer.links": "Sumber",
+      "footer.links": "Tautan",
       "footer.webLink": "Versi Web",
+      "footer.gallery": "Tampilan Aplikasi",
       "footer.badge": "Desain Material You Expressive",
       "footer.dlLink": "Unduhan Resmi"
     },
@@ -204,7 +203,7 @@
       "faq.open": "Search",
       "faq.empty": "No matching answers found. Try a different keyword.",
       "updates.heading": "Update<br />history",
-      "updates.all": "All versions on GitHub",
+      "updates.all": "Download latest version",
       "updates.latest": "Latest version",
       "updates.prev": "Previous version",
       "updates.dlBtn": "Download this version",
@@ -212,9 +211,7 @@
       "download.directTitle": "Direct APK download",
       "download.webTitle": "Open web version",
       "download.webSub": "dongflix.my.id · Watch directly in your browser",
-      "download.githubTitle": "GitHub repository",
-      "download.githubSub": "Archive of all versions & official release notes",
-      "download.note": "Verify app sources before installing. APK files are served directly from official GitHub releases at zahrulmo01-gif/dongflixapk.",
+      "download.note": "Verify app sources before installing. Make sure to download official APKs only from Dongflix.",
       "footer.desc": "An Android app built for a fast, lightweight, and modern Material You watching experience.",
       "footer.product": "Product",
       "footer.helpCol": "Guide",
@@ -222,8 +219,9 @@
       "footer.howUpdate": "How to update",
       "footer.aboutFliix": "About Fliix",
       "footer.stickers": "Custom stickers",
-      "footer.links": "Resources",
+      "footer.links": "Links",
       "footer.webLink": "Web Version",
+      "footer.gallery": "App Screenshots",
       "footer.badge": "Material You Expressive Design",
       "footer.dlLink": "Official Download"
     }
@@ -359,8 +357,8 @@
       chipEn: "Install errors",
       qId: "Kenapa muncul \"Aplikasi tidak terinstal\"?",
       qEn: "Why do I get \"App not installed\"?",
-      aId: "Pastikan ruang penyimpanan Android cukup (minimal beberapa ratus MB kosong), file APK selesai terunduh penuh (~16.1 MB), dan tidak ada sisa instalasi lama yang bentrok. Unduh ulang langsung dari GitHub Releases bila file rusak.",
-      aEn: "Make sure you have enough free storage, the APK finished downloading completely (~16.1 MB), and no conflicting old build remains. Re-download directly from GitHub Releases if the file seems corrupted."
+      aId: "Pastikan ruang penyimpanan Android cukup (minimal beberapa ratus MB kosong), file APK selesai terunduh penuh (~16.1 MB), dan tidak ada sisa instalasi lama yang bentrok. Unduh ulang langsung dari halaman resmi Dongflix bila file rusak.",
+      aEn: "Make sure you have enough free storage, the APK finished downloading completely (~16.1 MB), and no conflicting old build remains. Re-download directly from the official Dongflix page if the file seems corrupted."
     }
   ];
 
@@ -467,7 +465,11 @@
     });
 
     const sub = $("#directDownloadSub");
-    if (sub) sub.textContent = `dongflix-${verLabel}.apk · GitHub Releases`;
+    if (sub) {
+      sub.textContent = state.lang === "en"
+        ? `dongflix-${verLabel}.apk · Official download`
+        : `dongflix-${verLabel}.apk · Unduhan resmi`;
+    }
   }
 
   async function hydrateFromRepo() {
