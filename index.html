@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dongflix APK v2.2.2 — Unduh Aplikasi Streaming &amp; Fliix untuk Android</title>
+  <meta name="description" content="Unduh Dongflix APK v2.2.2 untuk Android. Tampilan beranda baru, Fliix scroll video, pemutar modern, rekap tahunan, stiker kustom, dan pesan antar pengguna. Ringan &amp; gratis." />
+  <meta name="theme-color" content="#121112" id="metaThemeColor" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1.5l3.08 2.65 4.02-.52 1.58 3.74 3.74 1.58-.52 4.02L30.5 16l-2.6 3.03.52 4.02-3.74 1.58-1.58 3.74-4.02-.52L16 30.5l-3.08-2.65-4.02.52-1.58-3.74-3.74-1.58.52-4.02L1.5 16l2.6-3.03-.52-4.02 3.74-1.58 1.58-3.74 4.02.52L16 1.5z' fill='%23c2c3ee'/%3E%3Cpath d='M13 11.2c0-.7.76-1.13 1.37-.78l7.35 4.3a.9.9 0 0 1 0 1.56l-7.35 4.3c-.61.35-1.37-.08-1.37-.78v-8.6z' fill='%232b2d50'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Dongflix APK — Aplikasi Streaming Material You untuk Android" />
+  <meta property="og:description" content="Beranda baru, Fliix scroll video, rekap tahunan, stiker kustom, dan pesan antar pengguna dalam satu APK ringan ~16 MB." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Lewati ke konten</a>
+
+  <!-- Navbar -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand" id="brandLink" aria-label="Dongflix Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <path d="M16 1.5l3.08 2.65 4.02-.52 1.58 3.74 3.74 1.58-.52 4.02L30.5 16l-2.6 3.03.52 4.02-3.74 1.58-1.58 3.74-4.02-.52L16 30.5l-3.08-2.65-4.02.52-1.58-3.74-3.74-1.58.52-4.02L1.5 16l2.6-3.03-.52-4.02 3.74-1.58 1.58-3.74 4.02.52L16 1.5z" fill="currentColor" />
+            <path d="M13 11.2c0-.7.76-1.13 1.37-.78l7.35 4.3a.9.9 0 0 1 0 1.56l-7.35 4.3c-.61.35-1.37-.08-1.37-.78v-8.6z" fill="var(--on-primary)" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">Dongflix</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <span class="nav-ind" id="navInd" aria-hidden="true"></span>
+        <a href="#fitur" class="nav-link is-active" data-nav="fitur" data-i18n="nav.features">Fitur</a>
+        <a href="#bantuan" class="nav-link" data-nav="bantuan" data-i18n="nav.help">Bantuan</a>
+        <a href="#pembaruan" class="nav-link" data-nav="pembaruan" data-i18n="nav.updates">Pembaruan</a>
+        <a href="#unduh" class="nav-link" data-nav="unduh" data-i18n="nav.download">Unduh</a>
+      </nav>
+
+      <div class="header-utils">
+        <!-- Language Dropdown -->
+        <div class="lang-wrap">
+          <button class="pill-btn lang-btn pressable" id="langBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Pilih bahasa">
+            <span id="langLabel">ID</span>
+            <svg class="chev" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <path d="M5.5 7.75L10 12.25l4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            </svg>
+          </button>
+          <div class="lang-menu" id="langMenu" role="menu" aria-label="Bahasa">
+            <button type="button" role="menuitem" class="lang-opt is-active" data-lang="id">Bahasa Indonesia</button>
+            <button type="button" role="menuitem" class="lang-opt" data-lang="en">English</button>
+          </div>
+        </div>
+
+        <!-- Segmented Theme Toggle -->
+        <div class="seg-toggle" role="group" aria-label="Tema tampilan">
+          <button type="button" class="seg-btn" id="themeLightBtn" data-theme-set="light" aria-label="Mode terang" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+          <button type="button" class="seg-btn is-active" id="themeDarkBtn" data-theme-set="dark" aria-label="Mode gelap" aria-pressed="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Primary Action -->
+        <a href="#unduh" class="pill-btn primary-sm magnetic pressable" id="headerDownloadBtn" data-i18n="nav.getApk">Unduh APK</a>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" class="icon-btn menu-toggle pressable" id="menuToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu seluler" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="brand-wordmark">Dongflix</span>
+      <button type="button" class="icon-btn pressable" id="drawerClose" aria-label="Tutup menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#top" class="drawer-link" data-i18n="nav.home">Beranda</a>
+      <a href="#fitur" class="drawer-link" data-i18n="nav.features">Fitur</a>
+      <a href="#bantuan" class="drawer-link" data-i18n="nav.help">Bantuan</a>
+      <a href="#pembaruan" class="drawer-link" data-i18n="nav.updates">Pembaruan</a>
+      <a href="#unduh" class="drawer-link" data-i18n="nav.download">Unduh APK</a>
+    </nav>
+    <div class="drawer-foot">
+      <a href="https://github.com/zahrulmo01-gif/dongflixapk/releases/download/v2.2.2/dongflix-v2.2.2.apk" class="btn-lg primary-fill magnetic pressable js-apk-link" id="drawerApkBtn">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+        </svg>
+        <span data-i18n="hero.download">Unduh APK</span>
+      </a>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="hero-aura" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+      </div>
+      <div class="hero-fade" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="tag-row" aria-label="Informasi versi">
+          <span class="m-tag is-primary js-latest-version">v2.2.2</span>
+          <span class="m-tag is-tertiary" data-i18n="hero.osTag">Android 7+</span>
+          <span class="m-tag is-glass js-latest-size">16.1 MB</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n-html="hero.title">
+          Nonton seru<br />tanpa ribet
+        </h1>
+
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          Beranda baru, scroll video di Fliix, rekap tahunan, stiker kustom, dan pesan antar pengguna. Ringan &amp; gratis.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#bantuan" class="btn-lg tonal-fill magnetic pressable" id="heroHelpBtn">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span data-i18n="hero.guide">Panduan &amp; FAQ</span>
+          </a>
+          <a href="https://github.com/zahrulmo01-gif/dongflixapk/releases/download/v2.2.2/dongflix-v2.2.2.apk" class="btn-lg primary-fill magnetic pressable js-apk-link" id="heroDownloadBtn">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+            </svg>
+            <span data-i18n="hero.download">Unduh APK</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="fitur">
+      <div class="container features-grid">
+        <div class="features-left">
+          <h2 class="section-title" data-i18n-html="features.heading">
+            Semua yang bikin<br />nonton makin asik
+          </h2>
+
+          <div class="chip-group" role="tablist" aria-label="Daftar fitur Dongflix" id="featureChips">
+            <!-- Populated by script.js -->
+          </div>
+
+          <a href="#pembaruan" class="pill-btn tonal-btn magnetic pressable" id="allUpdatesBtn" data-i18n="features.cta">
+            Lihat riwayat fitur
+          </a>
+        </div>
+
+        <div class="feature-card" id="featureCard">
+          <div class="feature-copy">
+            <div class="icon-well" id="featureIconWell" aria-hidden="true"></div>
+            <div class="feature-copy-bottom">
+              <h3 class="feature-title" id="featureTitle">Beranda baru</h3>
+              <p class="feature-desc" id="featureDesc">
+                Tampilan beranda dirombak total supaya lebih segar, rapi, dan cepat saat mencari tontonan favoritmu.
+              </p>
+            </div>
+          </div>
+
+          <div class="phone-frame" aria-hidden="true">
+            <div class="phone-notch"></div>
+            <div class="phone-viewport" id="phoneViewport">
+              <!-- Animated screen slides injected by script.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Knowledge / FAQ Section -->
+    <section class="section section-center" id="bantuan">
+      <div class="container narrow">
+        <h2 class="section-title" data-i18n="faq.heading">Panduan &amp; Bantuan</h2>
+        <p class="section-subtitle" data-i18n="faq.subtitle">
+          Jawaban cepat seputar instalasi APK, pembaruan versi, Fliix, stiker kustom, dan penggunaan Dongflix di Android.
+        </p>
+
+        <form class="search-row" id="faqSearchForm" role="search">
+          <div class="search-pill">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <input type="search" id="faqInput" placeholder="Cari pertanyaan, misal: cara install APK..." data-i18n-placeholder="faq.placeholder" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn-md primary-fill magnetic pressable" id="faqSearchBtn" data-i18n="faq.open">Cari</button>
+        </form>
+
+        <div class="quick-chips" id="faqChips" aria-label="Pertanyaan populer">
+          <!-- Populated by script.js -->
+        </div>
+
+        <div class="faq-panel" id="faqPanel" aria-live="polite">
+          <!-- Active FAQ answer & list rendered by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Update History Section -->
+    <section class="section" id="pembaruan">
+      <div class="container updates-grid">
+        <div class="updates-left">
+          <h2 class="section-title" data-i18n-html="updates.heading">
+            Riwayat<br />pembaruan
+          </h2>
+
+          <div class="version-list" id="versionList" role="tablist" aria-label="Pilih versi Dongflix">
+            <span class="version-ind" id="versionInd" aria-hidden="true"></span>
+            <!-- Populated by script.js -->
+          </div>
+
+          <a href="https://github.com/zahrulmo01-gif/dongflixapk/releases" target="_blank" rel="noopener noreferrer" class="pill-btn tonal-btn magnetic pressable" id="allReleasesBtn" data-i18n="updates.all">
+            Semua versi di GitHub
+          </a>
+        </div>
+
+        <div class="update-card" id="updateCard">
+          <div class="update-summary">
+            <span class="m-tag is-primary" id="updateStatusTag">Versi terbaru</span>
+            <div class="update-summary-bottom">
+              <div class="update-ver" id="updateVer">v2.2.2</div>
+              <div class="update-meta" id="updateMeta">25 Des 2026 · 16.1 MB</div>
+              <a href="https://github.com/zahrulmo01-gif/dongflixapk/releases/download/v2.2.2/dongflix-v2.2.2.apk" class="pill-btn primary-sm magnetic pressable" id="updateDownloadBtn">
+                <span data-i18n="updates.dlBtn">Unduh versi ini</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="changes-pane">
+            <div class="changes-list" id="changesList">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Horizontal Carousel -->
+        <div class="updates-carousel" id="updatesCarousel" aria-label="Daftar versi seluler">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="section download-section" id="unduh">
+      <div class="download-aura" aria-hidden="true"></div>
+      <div class="container download-inner">
+        <h2 class="section-title" data-i18n="download.heading">Unduh Dongflix APK</h2>
+
+        <div class="tag-row" aria-label="Spesifikasi file APK">
+          <span class="m-tag is-primary js-latest-version">v2.2.2</span>
+          <span class="m-tag is-tertiary" data-i18n="hero.osTag">Android 7+</span>
+          <span class="m-tag is-glass js-latest-date">25 Des 2026</span>
+          <span class="m-tag is-glass js-latest-size">16.1 MB</span>
+        </div>
+
+        <div class="mirror-list">
+          <a href="https://github.com/zahrulmo01-gif/dongflixapk/releases/download/v2.2.2/dongflix-v2.2.2.apk" class="mirror-item is-top magnetic pressable js-apk-link" id="directDownloadBtn">
+            <div class="mirror-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+              </svg>
+            </div>
+            <div class="mirror-text">
+              <span class="mirror-title" data-i18n="download.directTitle">Unduh langsung APK</span>
+              <span class="mirror-sub" id="directDownloadSub">dongflix-v2.2.2.apk · GitHub Releases</span>
+            </div>
+            <svg class="mirror-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+
+          <a href="https://github.com/zahrulmo01-gif/dongflixapk/releases" target="_blank" rel="noopener noreferrer" class="mirror-item is-bottom magnetic pressable" id="mirrorReleasesBtn">
+            <div class="mirror-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+            </div>
+            <div class="mirror-text">
+              <span class="mirror-title" data-i18n="download.githubTitle">Repositori GitHub</span>
+              <span class="mirror-sub" data-i18n="download.githubSub">Arsip semua versi &amp; informasi rilis resmi</span>
+            </div>
+            <svg class="mirror-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8"></path>
+            </svg>
+          </a>
+        </div>
+
+        <p class="download-note" id="downloadNote" data-i18n="download.note">
+          Cek sumber aplikasi sebelum menginstal. File APK diambil langsung dari rilis resmi GitHub zahrulmo01-gif/dongflixapk.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Animated Wave Divider -->
+  <div class="wave-wrap" aria-hidden="true">
+    <svg class="wave-svg" viewBox="0 0 120 16" preserveAspectRatio="none">
+      <path d="M0 8 Q10 1, 20 8 T40 8 T60 8 T80 8 T100 8 T120 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+                <path d="M16 1.5l3.08 2.65 4.02-.52 1.58 3.74 3.74 1.58-.52 4.02L30.5 16l-2.6 3.03.52 4.02-3.74 1.58-1.58 3.74-4.02-.52L16 30.5l-3.08-2.65-4.02.52-1.58-3.74-3.74-1.58.52-4.02L1.5 16l2.6-3.03-.52-4.02 3.74-1.58 1.58-3.74 4.02.52L16 1.5z" fill="currentColor" />
+                <path d="M13 11.2c0-.7.76-1.13 1.37-.78l7.35 4.3a.9.9 0 0 1 0 1.56l-7.35 4.3c-.61.35-1.37-.08-1.37-.78v-8.6z" fill="var(--on-primary)" />
+              </svg>
+            </span>
+            <span class="brand-wordmark">Dongflix</span>
+          </div>
+          <p class="footer-desc" data-i18n="footer.desc">
+            Aplikasi Android dengan pengalaman menonton yang cepat, ringan, dan modern bergaya Material You.
+          </p>
+          <p class="footer-copy">Dongflix © 2026</p>
+        </div>
+
+        <div class="footer-col">
+          <h3 data-i18n="footer.product">Produk</h3>
+          <a href="#fitur" data-i18n="nav.features">Fitur</a>
+          <a href="#pembaruan" data-i18n="nav.updates">Pembaruan</a>
+          <a href="#bantuan" data-i18n="nav.help">Bantuan</a>
+          <a href="#unduh" data-i18n="nav.download">Unduh APK</a>
+        </div>
+
+        <div class="footer-col">
+          <h3 data-i18n="footer.helpCol">Panduan</h3>
+          <a href="#bantuan" data-faq-jump="install" data-i18n="footer.howInstall">Cara instal APK</a>
+          <a href="#bantuan" data-faq-jump="update" data-i18n="footer.howUpdate">Cara update</a>
+          <a href="#bantuan" data-faq-jump="fliix" data-i18n="footer.aboutFliix">Tentang Fliix</a>
+          <a href="#bantuan" data-faq-jump="sticker" data-i18n="footer.stickers">Stiker kustom</a>
+        </div>
+
+        <div class="footer-col">
+          <h3 data-i18n="footer.links">Sumber</h3>
+          <a href="https://github.com/zahrulmo01-gif/dongflixapk" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          <a href="https://github.com/zahrulmo01-gif/dongflixapk/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="update-apk.json" target="_blank" rel="noopener noreferrer">update-apk.json</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-badge" data-i18n="footer.badge">Desain Material You Expressive</span>
+        <div class="footer-legal">
+          <a href="https://github.com/zahrulmo01-gif/dongflixapk/releases/latest" target="_blank" rel="noopener noreferrer" class="js-latest-label">v2.2.2 Terbaru</a>
+          <a href="#unduh" data-i18n="footer.dlLink">Unduhan Resmi</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
