@@ -191,6 +191,36 @@
       </div>
     </section>
 
+    <!-- App Screenshots Showcase -->
+    <section class="section gallery-section" id="tampilan">
+      <div class="container">
+        <div class="gallery-head">
+          <div>
+            <h2 class="section-title" data-i18n="gallery.heading">Tampilan aplikasi</h2>
+            <p class="section-subtitle gallery-sub" data-i18n="gallery.subtitle">
+              Cuplikan asli dari Dongflix di Android — klik gambar untuk memperbesar.
+            </p>
+          </div>
+          <div class="gallery-controls" aria-label="Navigasi galeri">
+            <button type="button" class="icon-btn pressable" id="galleryPrev" aria-label="Geser ke kiri">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"></path>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn pressable" id="galleryNext" aria-label="Geser ke kanan">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-strip" id="galleryStrip" aria-label="Galeri tangkapan layar Dongflix">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </section>
+
     <!-- Knowledge / FAQ Section -->
     <section class="section section-center" id="bantuan">
       <div class="container narrow">
@@ -376,6 +406,30 @@
       </div>
     </div>
   </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau tangkapan layar" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <button type="button" class="icon-btn lightbox-close pressable" id="lightboxClose" aria-label="Tutup pratinjau">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+    <button type="button" class="icon-btn lightbox-nav prev pressable" id="lightboxPrev" aria-label="Tangkapan layar sebelumnya">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6"></path>
+      </svg>
+    </button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" class="icon-btn lightbox-nav next pressable" id="lightboxNext" aria-label="Tangkapan layar berikutnya">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18l6-6-6-6"></path>
+      </svg>
+    </button>
+  </div>
 
   <script src="script.js" defer></script>
 </body>

@@ -148,6 +148,8 @@
       "hero.download": "Unduh APK",
       "features.heading": "Semua yang bikin<br />nonton makin asik",
       "features.cta": "Lihat riwayat fitur",
+      "gallery.heading": "Tampilan aplikasi",
+      "gallery.subtitle": "Cuplikan asli dari Dongflix di Android — klik gambar untuk memperbesar.",
       "faq.heading": "Panduan & Bantuan",
       "faq.subtitle": "Jawaban cepat seputar instalasi APK, pembaruan versi, Fliix, stiker kustom, dan penggunaan Dongflix di Android.",
       "faq.placeholder": "Cari pertanyaan, misal: cara install APK...",
@@ -189,6 +191,8 @@
       "hero.download": "Download APK",
       "features.heading": "Everything built for<br />effortless watching",
       "features.cta": "See update history",
+      "gallery.heading": "App screenshots",
+      "gallery.subtitle": "Real captures from Dongflix on Android — tap any screenshot to zoom in.",
       "faq.heading": "Guide & Help",
       "faq.subtitle": "Quick answers about APK installation, updates, Fliix, custom stickers, and running Dongflix on Android.",
       "faq.placeholder": "Search questions, e.g. how to install APK...",
@@ -218,62 +222,34 @@
   };
 
   /* ------------------------------------------------------------------------
-     Features Data + Inline Phone Screen Mockups
+     Features Data + Real App Screenshots
      ------------------------------------------------------------------------ */
   const features = [
     {
       id: "home",
       chipId: "Beranda baru",
       chipEn: "New home",
-      titleId: "Beranda baru yang segar",
-      titleEn: "Fresh redesigned home",
-      descId: "Tampilan beranda dirombak total di v2.2.0 agar lebih bersih, rapi, dan cepat saat mencari tontonan favoritmu.",
-      descEn: "Completely redesigned in v2.2.0 so browsing feels cleaner, calmer, and faster whenever you open the app.",
-      icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg>`,
-      screen: `
-        <div class="ph-row">
-          <span class="ph-title">Dongflix</span>
-          <span class="ph-pill">v2.2.2</span>
-        </div>
-        <div class="ph-banner">
-          <strong>Sorotan Hari Ini</strong>
-          <span>Tata letak beranda baru · Material You</span>
-        </div>
-        <div class="ph-grid">
-          <div class="ph-card"><div class="ph-thumb"></div><div class="ph-line"></div><div class="ph-line short"></div></div>
-          <div class="ph-card"><div class="ph-thumb"></div><div class="ph-line"></div><div class="ph-line short"></div></div>
-          <div class="ph-card"><div class="ph-thumb"></div><div class="ph-line"></div><div class="ph-line short"></div></div>
-          <div class="ph-card"><div class="ph-thumb"></div><div class="ph-line"></div><div class="ph-line short"></div></div>
-        </div>
-        <div class="ph-nav-dots"><span class="ph-dot on"></span><span class="ph-dot"></span><span class="ph-dot"></span><span class="ph-dot"></span></div>
-      `
+      titleId: "Beranda baru yang lengkap",
+      titleEn: "Redesigned home screen",
+      descId: "Tampilan beranda modern dengan carousel unggulan, akses Chat Global, Top EXP, banner Rekap Donghua 2026, dan Lanjutkan Menonton.",
+      descEn: "A fresh home screen featuring a hero carousel, quick Global Chat access, Top EXP widget, 2026 Recap banner, and Continue Watching.",
+      shortId: "Carousel, Chat Global & Rekap 2026",
+      shortEn: "Carousel, Global Chat & 2026 Recap",
+      image: "assets/screenshots/home.jpg",
+      icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg>`
     },
     {
-      id: "fliix",
-      chipId: "Fliix scroll",
-      chipEn: "Fliix scroll",
-      titleId: "Scroll video di Fliix",
-      titleEn: "Scroll videos in Fliix",
-      descId: "Hadir sejak v2.0.0 untuk menemani kamu scroll video pendek dengan geseran halus dan responsif langsung di aplikasi.",
-      descEn: "Introduced in v2.0.0 to let you swipe through short videos smoothly right inside Dongflix.",
-      icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="3"></rect><path d="M10 9.5l4.5 2.5L10 14.5v-5z" fill="currentColor"></path></svg>`,
-      screen: `
-        <div class="ph-row">
-          <span class="ph-title">Fliix</span>
-          <span class="ph-pill soft">Feed</span>
-        </div>
-        <div class="ph-video-card">
-          <div class="ph-row"><span class="ph-pill">Untuk Kamu</span><span class="ph-pill soft">HD</span></div>
-          <div class="ph-play-circle">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13l10-6.5z"/></svg>
-          </div>
-          <div>
-            <div class="ph-title" style="margin-bottom:6px">Geser ke atas untuk berikutnya</div>
-            <div class="ph-bar"><span></span></div>
-          </div>
-        </div>
-        <div class="ph-nav-dots"><span class="ph-dot"></span><span class="ph-dot on"></span><span class="ph-dot"></span><span class="ph-dot"></span></div>
-      `
+      id: "catalog",
+      chipId: "Katalog donghua",
+      chipEn: "Catalog",
+      titleId: "Populer & baru diupdate",
+      titleEn: "Trending & newly updated",
+      descId: "Jelajahi donghua ongoing favoritmu lewat rak Populer Hari Ini dan grid Baru Diupdate yang rapi serta cepat dibuka.",
+      descEn: "Discover ongoing donghua effortlessly with clean Trending Today and Newly Updated poster grids.",
+      shortId: "Populer Hari Ini & Baru Diupdate",
+      shortEn: "Trending Today & Latest Episodes",
+      image: "assets/screenshots/catalog.jpg",
+      icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>`
     },
     {
       id: "player",
@@ -281,134 +257,51 @@
       chipEn: "Watch player",
       titleId: "Tampilan menonton modern",
       titleEn: "Modern watch screen",
-      descId: "Layar pemutar video yang dirombak total supaya fokus pada tontonan, kontrol mudah dijangkau, dan stabil.",
-      descEn: "An overhauled playback view designed to keep your video front and center with effortless controls.",
-      icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.5l6 3.5-6 3.5v-7z" fill="currentColor"></path></svg>`,
-      screen: `
-        <div class="ph-row">
-          <span class="ph-title">Sedang diputar</span>
-          <span class="ph-pill soft">1.0×</span>
-        </div>
-        <div class="ph-banner" style="height:126px">
-          <div class="ph-play-circle" style="width:38px;height:38px">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13l10-6.5z"/></svg>
-          </div>
-          <div class="ph-bar"><span style="width:48%"></span></div>
-        </div>
-        <div class="ph-card">
-          <div class="ph-row"><span class="ph-title">Episode 12</span><span class="ph-pill">Lanjut</span></div>
-          <div class="ph-line"></div>
-          <div class="ph-line short"></div>
-        </div>
-        <div class="ph-grid">
-          <div class="ph-card"><div class="ph-line"></div><div class="ph-line short"></div></div>
-          <div class="ph-card"><div class="ph-line"></div><div class="ph-line short"></div></div>
-        </div>
-      `
+      descId: "Pemutar responsif lengkap dengan pilihan server, daftar episode cepat, tombol simpan, like, dan kolom komentar dengan level & stiker.",
+      descEn: "Responsive player with server switching, quick episode picker, bookmarking, likes, and comments with level badges & stickers.",
+      shortId: "Player, episode & komentar",
+      shortEn: "Player, episodes & comments",
+      image: "assets/screenshots/player.jpg",
+      icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.5l6 3.5-6 3.5v-7z" fill="currentColor"></path></svg>`
     },
     {
-      id: "recap",
-      chipId: "Rekap tahunan",
-      chipEn: "Annual recap",
-      titleId: "Halaman rekap tahunan",
-      titleEn: "Your annual recap",
-      descId: "Lihat rangkuman perjalanan menontonmu sepanjang tahun dalam satu halaman ringkas yang enak dilihat.",
-      descEn: "See a clean visual summary of your watching activity and favorite moments from the entire year.",
-      icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>`,
-      screen: `
-        <div class="ph-row">
-          <span class="ph-title">Rekap 2026</span>
-          <span class="ph-pill">Baru</span>
-        </div>
-        <div class="ph-stat-box">
-          <div class="ph-stat-num">365</div>
-          <div class="ph-stat-lbl">Hari menemani waktu santaimu</div>
-        </div>
-        <div class="ph-grid">
-          <div class="ph-stat-box"><div class="ph-stat-num" style="font-size:20px">Fliix</div><div class="ph-stat-lbl">Mode favorit</div></div>
-          <div class="ph-stat-box"><div class="ph-stat-num" style="font-size:20px">v2.2</div><div class="ph-stat-lbl">Edisi terbaru</div></div>
-        </div>
-        <div class="ph-card"><div class="ph-title" style="font-size:11px">Kilas balik tontonan</div><div class="ph-bar"><span style="width:82%"></span></div></div>
-      `
+      id: "chat",
+      chipId: "Live Chat",
+      chipEn: "Live Chat",
+      titleId: "Live Chat & stiker kustom",
+      titleEn: "Live Chat & custom stickers",
+      descId: "Ngobrol bareng komunitas donghua lewat Live Chat lengkap dengan balasan pesan, banner pengguna, kirim gambar, dan stiker kustom.",
+      descEn: "Hang out with the community in Live Chat featuring quoted replies, custom banners, image sharing, and sticker support.",
+      shortId: "Pesan global, foto & stiker",
+      shortEn: "Global chat, images & stickers",
+      image: "assets/screenshots/live-chat.jpg",
+      icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`
     },
     {
-      id: "stickers",
-      chipId: "Stiker kustom",
-      chipEn: "Custom stickers",
-      titleId: "Upload stiker sendiri",
-      titleEn: "Upload custom stickers",
-      descId: "Stiker picker tampil lebih bagus dan rapi. Sekarang kamu bebas mengunggah stiker buatan sendiri langsung dari perangkat.",
-      descEn: "A cleaner, upgraded sticker picker that now lets you upload your very own custom stickers.",
-      icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9c0-1.5-.3-2.5-1-3.5L15.5 4c-1-.7-2-1-3.5-1z"></path><path d="M15 3v4a2 2 0 0 0 2 2h4"></path></svg>`,
-      screen: `
-        <div class="ph-row">
-          <span class="ph-title">Stiker Picker</span>
-          <span class="ph-pill">+ Upload</span>
-        </div>
-        <div class="ph-sticker-grid">
-          <div class="ph-sticker">✨</div>
-          <div class="ph-sticker">🔥</div>
-          <div class="ph-sticker">🎬</div>
-          <div class="ph-sticker">🍿</div>
-          <div class="ph-sticker">💜</div>
-          <div class="ph-sticker">😎</div>
-        </div>
-        <div class="ph-card">
-          <div class="ph-title" style="font-size:11px">Stiker kustom kamu</div>
-          <div class="ph-line"></div>
-          <div class="ph-line short"></div>
-        </div>
-      `
+      id: "leaderboard",
+      chipId: "Leaderboard",
+      chipEn: "Leaderboard",
+      titleId: "Leaderboard & EXP",
+      titleEn: "EXP Leaderboard",
+      descId: "Pantau peringkat Top 3 dengan bingkai avatar eksklusif dan bersaing mengumpulkan EXP secara harian maupun sepanjang waktu.",
+      descEn: "Climb the Today and All Time rankings with custom avatar frames, level badges, and live EXP standings.",
+      shortId: "Top 3, ranking harian & All Time",
+      shortEn: "Top 3 podium & rankings",
+      image: "assets/screenshots/leaderboard.jpg",
+      icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>`
     },
     {
-      id: "messages",
-      chipId: "Pesan user",
-      chipEn: "Direct chat",
-      titleId: "Pesan antar pengguna",
-      titleEn: "User-to-user chat",
-      descId: "Kirim pesan dan sapa sesama pengguna Dongflix langsung di dalam aplikasi tanpa perlu berpindah platform.",
-      descEn: "Send messages and chat directly with other Dongflix users without leaving the app.",
-      icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`,
-      screen: `
-        <div class="ph-row">
-          <span class="ph-title">Pesan</span>
-          <span class="ph-pill">Online</span>
-        </div>
-        <div class="ph-chat-bubble">Udah coba tampilan beranda baru di v2.2.2?</div>
-        <div class="ph-chat-bubble me">Udah! Smooth banget, Fliix juga makin ringan.</div>
-        <div class="ph-chat-bubble">Aku juga barusan upload stiker sendiri 🎉</div>
-        <div class="ph-card" style="margin-top:auto;padding:8px 12px;border-radius:999px">
-          <div class="ph-line short"></div>
-        </div>
-      `
-    },
-    {
-      id: "lightweight",
-      chipId: "Ringan & cepat",
-      chipEn: "Lightweight",
-      titleId: "Optimasi rutin & ringan",
-      titleEn: "Optimized & lightweight",
-      descId: "Dengan ukuran sekitar 16.1 MB dan pembaruan berkala, Dongflix dirancang ringan dan stabil di berbagai perangkat Android.",
-      descEn: "At roughly 16.1 MB with regular bug-fix releases, Dongflix stays fast and light across Android phones.",
-      icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path></svg>`,
-      screen: `
-        <div class="ph-row">
-          <span class="ph-title">Info Aplikasi</span>
-          <span class="ph-pill">Optimal</span>
-        </div>
-        <div class="ph-stat-box">
-          <div class="ph-stat-num">16.1 MB</div>
-          <div class="ph-stat-lbl">Ukuran paket APK v2.2.2</div>
-        </div>
-        <div class="ph-card">
-          <div class="ph-row"><span class="ph-title" style="font-size:11px">Stabilitas rilis</span><span class="ph-pill soft">99%</span></div>
-          <div class="ph-bar"><span style="width:94%"></span></div>
-        </div>
-        <div class="ph-card">
-          <div class="ph-title" style="font-size:11px">Perbaikan bug & performa</div>
-          <div class="ph-line short"></div>
-        </div>
-      `
+      id: "profile",
+      chipId: "Profil & cek-in",
+      chipEn: "Profile & check-in",
+      titleId: "Profil, level & cek-in harian",
+      titleEn: "Profile, levels & daily check-in",
+      descId: "Lacak waktu tonton, daftar tersimpan, progres level EXP, dan klaim bonus EXP dari cek-in harian langsung di halaman profil.",
+      descEn: "Track watch time, bookmarks, level progress, and claim daily check-in EXP rewards right from your profile.",
+      shortId: "Statistik nonton & bonus harian",
+      shortEn: "Watch stats & daily rewards",
+      image: "assets/screenshots/profile.jpg",
+      icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20a8 8 0 0 1 16 0"></path></svg>`
     }
   ];
 
@@ -537,6 +430,7 @@
 
     syncLatestMetadata();
     renderFeatures();
+    renderGallery();
     renderFaq();
     renderVersions();
     requestAnimationFrame(() => {
@@ -707,7 +601,18 @@
   function renderFeatures() {
     const chipsWrap = $("#featureChips");
     const viewport = $("#phoneViewport");
+    const phoneFrame = $(".phone-frame");
+    const phoneNotch = $(".phone-notch");
     if (!chipsWrap || !viewport) return;
+
+    if (phoneNotch) phoneNotch.classList.add("is-hidden");
+    if (phoneFrame) {
+      phoneFrame.classList.add("is-clickable");
+      if (!phoneFrame.dataset.lightboxBound) {
+        phoneFrame.dataset.lightboxBound = "1";
+        phoneFrame.addEventListener("click", () => openLightbox(state.activeFeature));
+      }
+    }
 
     chipsWrap.innerHTML = features
       .map((f, idx) => {
@@ -728,10 +633,12 @@
 
     if (viewport.children.length !== features.length) {
       viewport.innerHTML = features
-        .map(
-          (f, idx) =>
-            `<div class="phone-slide ${idx === state.activeFeature ? "is-active" : ""}" data-slide="${idx}">${f.screen}</div>`
-        )
+        .map((f, idx) => {
+          const alt = state.lang === "en" ? f.titleEn : f.titleId;
+          return `<div class="phone-slide is-shot ${idx === state.activeFeature ? "is-active" : ""}" data-slide="${idx}">
+            <img src="${f.image}" alt="${alt}" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async" />
+          </div>`;
+        })
         .join("");
     }
 
@@ -761,6 +668,112 @@
     });
 
     bindPressables(chipsWrap);
+  }
+
+  /* ------------------------------------------------------------------------
+     Real Screenshots Gallery & Lightbox
+     ------------------------------------------------------------------------ */
+  let lightboxIdx = 0;
+
+  function renderGallery() {
+    const strip = $("#galleryStrip");
+    if (!strip) return;
+
+    strip.innerHTML = features
+      .map((f, idx) => {
+        const title = state.lang === "en" ? f.chipEn : f.chipId;
+        const desc = state.lang === "en" ? f.shortEn : f.shortId;
+        return `
+          <button type="button" class="shot-card pressable" data-shot-idx="${idx}" aria-label="${title}">
+            <div class="shot-media">
+              <img src="${f.image}" alt="${title} — Dongflix" loading="lazy" decoding="async" />
+            </div>
+            <div class="shot-meta">
+              <span class="shot-title">${title}</span>
+              <span class="shot-desc">${desc}</span>
+            </div>
+          </button>
+        `;
+      })
+      .join("");
+
+    $$(".shot-card", strip).forEach((card) => {
+      card.addEventListener("click", () => openLightbox(Number(card.dataset.shotIdx)));
+    });
+
+    bindPressables(strip);
+  }
+
+  function updateLightbox() {
+    const f = features[lightboxIdx];
+    const img = $("#lightboxImg");
+    const cap = $("#lightboxCaption");
+    if (!f || !img || !cap) return;
+    const title = state.lang === "en" ? f.titleEn : f.titleId;
+    img.src = f.image;
+    img.alt = title;
+    cap.textContent = `${title} (${lightboxIdx + 1}/${features.length})`;
+  }
+
+  function openLightbox(idx) {
+    const modal = $("#lightbox");
+    if (!modal) return;
+    lightboxIdx = ((idx % features.length) + features.length) % features.length;
+    updateLightbox();
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => modal.classList.add("is-open"));
+  }
+
+  function closeLightbox() {
+    const modal = $("#lightbox");
+    if (!modal || modal.hidden) return;
+    modal.classList.remove("is-open");
+    document.body.style.overflow = "";
+    setTimeout(() => {
+      modal.hidden = true;
+    }, 240);
+  }
+
+  function initGalleryAndLightbox() {
+    const strip = $("#galleryStrip");
+    const prevBtn = $("#galleryPrev");
+    const nextBtn = $("#galleryNext");
+    if (strip && prevBtn && nextBtn) {
+      prevBtn.addEventListener("click", () => strip.scrollBy({ left: -280, behavior: "smooth" }));
+      nextBtn.addEventListener("click", () => strip.scrollBy({ left: 280, behavior: "smooth" }));
+    }
+
+    const modal = $("#lightbox");
+    const backdrop = $("#lightboxBackdrop");
+    const closeBtn = $("#lightboxClose");
+    const lbPrev = $("#lightboxPrev");
+    const lbNext = $("#lightboxNext");
+    if (!modal) return;
+
+    closeBtn.addEventListener("click", closeLightbox);
+    backdrop.addEventListener("click", closeLightbox);
+    lbPrev.addEventListener("click", () => {
+      lightboxIdx = (lightboxIdx - 1 + features.length) % features.length;
+      updateLightbox();
+    });
+    lbNext.addEventListener("click", () => {
+      lightboxIdx = (lightboxIdx + 1) % features.length;
+      updateLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (modal.hidden) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") {
+        lightboxIdx = (lightboxIdx - 1 + features.length) % features.length;
+        updateLightbox();
+      }
+      if (e.key === "ArrowRight") {
+        lightboxIdx = (lightboxIdx + 1) % features.length;
+        updateLightbox();
+      }
+    });
   }
 
   function applyFeatureCopy(idx, animate) {
@@ -1119,6 +1132,7 @@
     applyLang(state.lang);
     initNav();
     initControls();
+    initGalleryAndLightbox();
     bindPressables();
     initMagnetic();
     hydrateFromRepo();
