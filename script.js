@@ -6,7 +6,7 @@
   "use strict";
 
   const REPO = "zahrulmo01-gif/dongflixapk";
-  const DEFAULT_APK_URL = `https://github.com/${REPO}/releases/download/v2.2.2/dongflix-v2.2.2.apk`;
+  const DEFAULT_APK_URL = `https://github.com/${REPO}/releases/download/v2.2.3/dongflix-v2.2.3.apk`;
 
   /* ------------------------------------------------------------------------
      State
@@ -21,11 +21,29 @@
     openFaqId: "install",
     releases: [
       {
+        version: "2.2.3",
+        dateId: "31 Des 2026",
+        dateEn: "Dec 31, 2026",
+        size: "16.2 MB",
+        fileName: "dongflix-v2.2.3.apk",
+        latest: true,
+        url: `https://github.com/${REPO}/releases/download/v2.2.3/dongflix-v2.2.3.apk`,
+        changesId: [
+          { type: "fix", text: "Perbaikan bug dan peningkatan stabilitas aplikasi." },
+          { type: "add", text: "Optimasi performa agar navigasi dan pemutaran video terasa lebih ringan." }
+        ],
+        changesEn: [
+          { type: "fix", text: "Bug fixes and overall stability improvements." },
+          { type: "add", text: "Performance optimizations for smoother navigation and video playback." }
+        ]
+      },
+      {
         version: "2.2.2",
         dateId: "25 Des 2026",
         dateEn: "Dec 25, 2026",
         size: "16.1 MB",
-        latest: true,
+        fileName: "dongflix-v2.2.2.apk",
+        latest: false,
         url: `https://github.com/${REPO}/releases/download/v2.2.2/dongflix-v2.2.2.apk`,
         changesId: [
           { type: "fix", text: "Perbaikan bug dan peningkatan stabilitas aplikasi secara menyeluruh." },
@@ -516,14 +534,53 @@
   /* ------------------------------------------------------------------------
      Latest APK Metadata Sync
      ------------------------------------------------------------------------ */
+  function parseReleaseBody(body) {
+    if (!body || !String(body).trim()) return [];
+    const lines = String(body)
+      .split(/\r?\n/)
+      .map((l) => l.replace(/^[-*•\u2022\d.)]+\s*/, "").replace(/^#+\s*/, "").trim())
+      .filter((l) => l.length > 1);
+    return lines.map((text) => {
+      const lower = text.toLowerCase();
+      const isFix = /perbaik|fix|bug|error|crash|masalah|patch|stabil/.test(lower);
+      return { type: isFix ? "fix" : "add", text };
+    });
+  }
+
+  function updateJsonLd(latest) {
+    try {
+      const el = $('script[type="application/ld+json"]');
+      if (!el || !latest) return;
+      const data = JSON.parse(el.textContent);
+      const graph = Array.isArray(data["@graph"]) ? data["@graph"] : [];
+      const app = graph.find((n) => n["@type"] === "SoftwareApplication");
+      if (app) {
+        app.softwareVersion = latest.version.replace(/^v/, "");
+        if (latest.size) app.fileSize = latest.size.replace(/\s+/g, "");
+        if (latest.publishedAt) app.datePublished = latest.publishedAt.slice(0, 10);
+      }
+      el.textContent = JSON.stringify(data);
+    } catch {
+      // Ignore malformed JSON-LD safely
+    }
+  }
+
   function syncLatestMetadata() {
     const latest = state.releases[0];
     if (!latest) return;
-    const verLabel = `v${latest.version.replace(/^v/, "")}`;
+    const verClean = latest.version.replace(/^v/, "");
+    const verLabel = `v${verClean}`;
+    const sizeLabel = latest.size || "APK";
+    const fileName = latest.fileName || `dongflix-${verLabel}.apk`;
     const dateLabel = state.lang === "en" ? latest.dateEn : latest.dateId;
 
+    // Update browser tab title dynamically
+    document.title = state.lang === "en"
+      ? `Dongflix APK ${verLabel} — Ongoing Donghua Streaming for Android`
+      : `Dongflix APK ${verLabel} — Streaming Donghua Sub Indo untuk Android`;
+
     $$(".js-latest-version").forEach((el) => (el.textContent = verLabel));
-    $$(".js-latest-size").forEach((el) => (el.textContent = latest.size));
+    $$(".js-latest-size").forEach((el) => (el.textContent = sizeLabel));
     $$(".js-latest-date").forEach((el) => (el.textContent = dateLabel));
     $$(".js-latest-label").forEach((el) => {
       el.textContent = state.lang === "en" ? `${verLabel} Latest` : `${verLabel} Terbaru`;
@@ -535,68 +592,145 @@
     const sub = $("#directDownloadSub");
     if (sub) {
       sub.textContent = state.lang === "en"
-        ? `dongflix-${verLabel}.apk · Official download`
-        : `dongflix-${verLabel}.apk · Unduhan resmi`;
+        ? `${fileName} · Official download`
+        : `${fileName} · Unduhan resmi`;
     }
+
+    // Keep dynamic copy in Keunggulan, Steps & FAQ synced to live release
+    const step1 = $('[data-i18n="steps.s1d"]');
+    if (step1) {
+      step1.textContent = state.lang === "en"
+        ? `Tap the Download APK button on this page to get ${fileName} (~${sizeLabel}).`
+        : `Tekan tombol Unduh APK di halaman ini untuk mendapatkan file ${fileName} berukuran sekitar ${sizeLabel}.`;
+    }
+
+    const why6 = $('[data-i18n="why.c6d"]');
+    if (why6) {
+      why6.textContent = state.lang === "en"
+        ? `A compact ~${sizeLabel} APK with regular bug fixes and performance tuning so it runs smoothly across Android devices.`
+        : `Ukuran file sekitar ${sizeLabel} dengan optimasi rutin agar tetap mulus dan hemat ruang di berbagai HP Android.`;
+    }
+
+    const faqUpdate = faqData.find((f) => f.id === "update");
+    if (faqUpdate) {
+      faqUpdate.qId = `Apakah perlu uninstall versi lama saat update ke ${verLabel}?`;
+      faqUpdate.qEn = `Do I need to uninstall the old version before updating to ${verLabel}?`;
+    }
+
+    const faqError = faqData.find((f) => f.id === "error");
+    if (faqError) {
+      faqError.aId = `Pastikan ruang penyimpanan Android cukup (minimal beberapa ratus MB kosong), file APK selesai terunduh penuh (~${sizeLabel}), dan tidak ada sisa instalasi lama yang bentrok. Unduh ulang langsung dari halaman resmi Dongflix bila file rusak.`;
+      faqError.aEn = `Make sure you have enough free storage, the APK finished downloading completely (~${sizeLabel}), and no conflicting old build remains. Re-download directly from the official Dongflix page if the file seems corrupted.`;
+    }
+
+    updateJsonLd(latest);
   }
 
   async function hydrateFromRepo() {
+    const curatedByVersion = new Map(state.releases.map((r) => [r.version.replace(/^v/, ""), r]));
+    let jsonFallback = null;
+
+    // 1. Read local update-apk.json for optional release note hint / fallback
     try {
       const res = await fetch("update-apk.json", { cache: "no-store" });
       if (res.ok) {
         const arr = await res.json();
         const item = Array.isArray(arr) ? arr[0] : arr;
         if (item && item.version) {
-          const cleanVer = String(item.version).replace(/^v/, "");
-          const existing = state.releases.find((r) => r.version === cleanVer);
-          if (existing) {
-            existing.url = item.linkup || existing.url;
-          } else {
-            state.releases.forEach((r) => (r.latest = false));
-            state.releases.unshift({
-              version: cleanVer,
-              dateId: "Terbaru",
-              dateEn: "Latest",
-              size: "APK",
-              latest: true,
-              url: item.linkup || DEFAULT_APK_URL,
-              changesId: [{ type: "add", text: item.update || "Perbaikan bug dan optimasi." }],
-              changesEn: [{ type: "add", text: item.update || "Bug fixes and optimizations." }]
-            });
-          }
-          syncLatestMetadata();
-          renderVersions();
+          jsonFallback = {
+            version: String(item.version).replace(/^v/, ""),
+            update: item.update || "",
+            url: item.linkup || ""
+          };
         }
       }
     } catch {
-      // Fallback gracefully to bundled release list when opened via file://
+      // Safe fallback when opened via file://
     }
 
+    // 2. Fetch live releases feed — auto-adds ANY new release automatically
+    let syncedFromApi = false;
     try {
-      const ghRes = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=6`);
+      const ghRes = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=8`, { cache: "no-store" });
       if (ghRes.ok) {
         const data = await ghRes.json();
-        if (Array.isArray(data) && data.length) {
-          data.forEach((rel) => {
-            const cleanVer = String(rel.tag_name || "").replace(/^v/, "");
-            const match = state.releases.find((r) => r.version === cleanVer);
-            const asset = Array.isArray(rel.assets) ? rel.assets.find((a) => a.name.endsWith(".apk")) : null;
-            if (match) {
-              if (rel.published_at) {
-                match.dateId = formatDate(rel.published_at, "id");
-                match.dateEn = formatDate(rel.published_at, "en");
-              }
-              if (asset && asset.size) match.size = formatSize(asset.size);
-              if (asset && asset.browser_download_url) match.url = asset.browser_download_url;
-            }
+        const published = Array.isArray(data)
+          ? data.filter((r) => r && !r.draft && !r.prerelease)
+          : [];
+
+        if (published.length) {
+          state.releases = published.map((rel, idx) => {
+            const cleanVer = String(rel.tag_name || rel.name || "").replace(/^v/i, "").trim();
+            const asset = Array.isArray(rel.assets)
+              ? rel.assets.find((a) => String(a.name || "").toLowerCase().endsWith(".apk"))
+              : null;
+            const curated = curatedByVersion.get(cleanVer);
+            const parsedBody = parseReleaseBody(rel.body);
+            const jsonNote = jsonFallback && jsonFallback.version === cleanVer && jsonFallback.update
+              ? parseReleaseBody(jsonFallback.update)
+              : [];
+
+            const changesId = parsedBody.length
+              ? parsedBody
+              : (jsonNote.length ? jsonNote : (curated ? curated.changesId : [
+                  { type: "fix", text: "Perbaikan bug dan peningkatan stabilitas aplikasi." },
+                  { type: "add", text: "Optimasi performa untuk pengalaman menonton yang lebih ringan." }
+                ]));
+
+            const changesEn = parsedBody.length
+              ? parsedBody
+              : (jsonNote.length ? jsonNote : (curated ? curated.changesEn : [
+                  { type: "fix", text: "Bug fixes and overall stability improvements." },
+                  { type: "add", text: "Performance optimizations for a smoother watching experience." }
+                ]));
+
+            return {
+              version: cleanVer || (curated ? curated.version : "latest"),
+              publishedAt: rel.published_at || "",
+              dateId: rel.published_at ? formatDate(rel.published_at, "id") : (curated ? curated.dateId : "Terbaru"),
+              dateEn: rel.published_at ? formatDate(rel.published_at, "en") : (curated ? curated.dateEn : "Latest"),
+              size: asset && asset.size ? formatSize(asset.size) : (curated ? curated.size : "APK"),
+              fileName: (asset && asset.name) || (curated && curated.fileName) || `dongflix-v${cleanVer}.apk`,
+              latest: idx === 0,
+              url: (asset && asset.browser_download_url) || (curated && curated.url) || DEFAULT_APK_URL,
+              changesId,
+              changesEn
+            };
           });
-          syncLatestMetadata();
-          renderVersions();
+          state.activeVersion = 0;
+          syncedFromApi = true;
         }
       }
     } catch {
       // Offline / rate-limited safe fallback
     }
+
+    // 3. If API unreachable, still honor newer update-apk.json entry
+    if (!syncedFromApi && jsonFallback) {
+      const existing = state.releases.find((r) => r.version === jsonFallback.version);
+      if (existing) {
+        if (jsonFallback.url) existing.url = jsonFallback.url;
+      } else {
+        state.releases.forEach((r) => (r.latest = false));
+        const noteItems = parseReleaseBody(jsonFallback.update);
+        state.releases.unshift({
+          version: jsonFallback.version,
+          dateId: "Terbaru",
+          dateEn: "Latest",
+          size: "APK",
+          fileName: `dongflix-v${jsonFallback.version}.apk`,
+          latest: true,
+          url: jsonFallback.url || DEFAULT_APK_URL,
+          changesId: noteItems.length ? noteItems : [{ type: "add", text: "Perbaikan bug dan optimasi." }],
+          changesEn: noteItems.length ? noteItems : [{ type: "add", text: "Bug fixes and optimizations." }]
+        });
+        state.activeVersion = 0;
+      }
+    }
+
+    syncLatestMetadata();
+    renderFaq();
+    renderVersions();
   }
 
   /* ------------------------------------------------------------------------
